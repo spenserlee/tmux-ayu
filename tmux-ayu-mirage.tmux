@@ -59,9 +59,6 @@ setw "window-status-activity-attr" "none"
 
 setw "window-status-separator" ""
 
-set "window-style" "fg=$ayu_comment_grey"
-set "window-active-style" "fg=$ayu_white"
-
 set "pane-border-fg" "$ayu_white"
 set "pane-border-bg" "$ayu_black"
 set "pane-active-border-fg" "$ayu_green"
@@ -81,11 +78,12 @@ set "@prefix_highlight_output_prefix" "  "
 status_interval=$(get "@ayu_status_interval" "5")
 set "status-interval" "$status_interval"
 
-status_widgets=$(get "@ayu_widgets" "#(free -h | awk '/^Mem:/{print \$3}')")
+shared_widgets=$(get "@widgets" "#(~/.local/bin/tmux-widget)")
+status_widgets=$(get "@ayu_widgets" "$shared_widgets")
 time_format=$(get "@ayu_time_format" "%T")
 date_format=$(get "@ayu_date_format" "%d.%m.%Y")
 
-set "status-right" "#[fg=$ayu_white,bg=$ayu_black,nounderscore,noitalics]  ${time_format}    ${date_format} #[fg=$ayu_visual_grey,bg=$ayu_black]#[fg=$ayu_visual_grey,bg=$ayu_visual_grey]#[fg=$ayu_white, bg=$ayu_visual_grey]${status_widgets} #[fg=$ayu_green,bg=$ayu_visual_grey,nobold,nounderscore,noitalics]#[fg=$ayu_black,bg=$ayu_green,bold] #h "
+set "status-right" "#[fg=$ayu_white,bg=$ayu_black,nounderscore,noitalics]  ${time_format}    ${date_format} #[fg=$ayu_visual_grey,bg=$ayu_black]#[fg=$ayu_white, bg=$ayu_visual_grey] ${status_widgets} #[fg=$ayu_green,bg=$ayu_visual_grey,nobold,nounderscore,noitalics]#[fg=$ayu_black,bg=$ayu_green,bold] #h "
 set "status-left" "#[fg=$ayu_black,bg=$ayu_green,bold]   #S #{prefix_highlight}#[fg=$ayu_green,bg=$ayu_black,nobold,nounderscore,noitalics]"
 
 set "window-status-format" "#[fg=$ayu_black,bg=$ayu_black,nobold,nounderscore,noitalics]#[fg=$ayu_white,bg=$ayu_black] #I  #W #[fg=$ayu_black,bg=$ayu_black,nobold,nounderscore,noitalics]"
