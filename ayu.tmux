@@ -19,7 +19,10 @@ get_theme() {
 main() {
 	local theme
 	theme=$(get_theme "$THEME_OPTION" "$DEFAULT_THEME")
-	tmux source-file "$CURRENT_DIR/tmux-ayu-${theme}.conf"
+	local script="$CURRENT_DIR/tmux-ayu-${theme}.tmux"
+	if [[ -f "$script" ]]; then
+		bash "$script"
+	fi
 }
 
 main
